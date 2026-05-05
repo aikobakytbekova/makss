@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>День рождения Макса</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.28), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(40, 115, 255, 0.22), transparent 35%),
+        linear-gradient(145deg, #05070d 0%, #101827 48%, #05070d 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      min-height: 92vh;
+      border-radius: 34px;
+      padding: 28px 22px;
+      background: rgba(10, 16, 28, 0.82);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      top: -80px;
+      right: -90px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.18);
+      filter: blur(3px);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      bottom: -60px;
+      left: -50px;
+      border-radius: 50%;
+      background: rgba(45, 117, 255, 0.16);
+      filter: blur(3px);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .top-line {
+      width: 86px;
+      height: 3px;
+      margin: 0 auto 20px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: #f5d66f;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 0.98;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .max {
+      display: block;
+      margin-top: 10px;
+      color: #f5d66f;
+      font-size: 54px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 28px;
+    }
+
+    .quote {
+      margin: 18px 0 25px;
+      padding: 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .info {
+      display: grid;
+      gap: 13px;
+      margin: 26px 0;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d4af37, #806118);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.22);
+    }
+
+    .label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+
+    .value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .music-box {
+      margin: 24px 0;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+    }
+
+    .music-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #f5d66f;
+    }
+
+    audio {
+      width: 100%;
+      height: 42px;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+    }
+
+    .button {
+      display: inline-block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f5d66f, #b98b20);
+      color: #0b1020;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.28);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .corner {
+      position: absolute;
+      color: rgba(245, 214, 111, 0.42);
+      font-size: 24px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .c1 { top: 88px; left: 24px; }
+    .c2 { top: 158px; right: 28px; animation-delay: 1s; }
+    .c3 { bottom: 140px; right: 30px; animation-delay: 2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        padding: 24px 18px;
+        border-radius: 28px;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .max {
+        font-size: 48px;
+      }
+
+      .subtitle {
+        font-size: 15.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="corner c1">✦</div>
+    <div class="corner c2">★</div>
+    <div class="corner c3">✦</div>
+
+    <section class="content">
+      <div class="top-line"></div>
+      <div class="badge">Private Birthday Night</div>
+
+      <h1>День рождения <span class="max">Макса</span></h1>
+
+      <p class="subtitle">
+        Один вечер, хорошая компания, музыка и атмосфера, которую не хочется заканчивать.
+        Приглашаем тебя отметить день рождения Макса стильно и по-настоящему душевно.
+      </p>
+
+      <div class="quote">
+        Без лишнего пафоса — просто свои люди, красивые моменты, громкая музыка и отличный вечер.
+      </div>
+
+      <div class="info">
+        <div class="info-item">
+          <div class="icon">📅</div>
+          <div>
+            <div class="label">Дата</div>
+            <div class="value">[20.05.2026]</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon">⏰</div>
+          <div>
+            <div class="label">время</div>
+            <div class="value">[12:00]</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon">📍</div>
+          <div>
+            <div class="label">Место</div>
+            <div class="value">[пока хз]</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="music-box">
+        <div class="music-title">Музыка вечера — muzz 🎧</div>
+        <audio controls>
+          <source src="muzz.mp3" type="audio/mpeg" />
+          <source src="muzz.ogg" type="audio/ogg" />
+          Ваш браузер не поддерживает музыку.
+        </audio>
+      </div>
+
+      <a class="button" href="#">Буду на месте</a>
+
+      <p class="footer">
+        Дресс-код: красивый вечерний стиль. Главное — хорошее настроение и готовность провести вечер на максимуме.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
